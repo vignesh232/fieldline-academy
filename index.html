@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fieldline — Security Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" />
+<style>
+:root {
+  --bg: #0a0a0b;
+  --elevated: #121214;
+  --subtle: #1c1c21;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #2a2a30;
+  --accent: #e7e8ec;
+  --accent-fg: #0a0a0b;
+  --ok: #9dccb4;
+  --bad: #e2b1b1;
+  --radius: 12px;
+  --font: "Public Sans", system-ui, sans-serif;
+  --display: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--font); }
+button, select, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: transparent; border: 1px solid var(--border); border-radius: 8px; min-height: 44px; padding: 8px 14px; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.choice { text-align: left; width: 100%; }
+button.choice.ok { border-color: var(--ok); color: var(--ok); }
+button.choice.bad { border-color: var(--bad); color: var(--bad); }
+header, main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+header { padding: 20px 0 8px; position: sticky; top: 0; background: var(--bg); z-index: 10; border-bottom: 1px solid var(--border); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; margin: 0 0 8px; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+.muted { color: var(--muted); }
+.nav { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 16px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card, article { background: var(--elevated); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+.stack { display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: 0.9rem; }
+label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+select, textarea, input[type="text"] {
+  width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--fg); padding: 10px 12px;
+}
+textarea { min-height: 96px; resize: vertical; }
+.msg { border-radius: 16px; border: 1px solid var(--border); padding: 14px; }
+.msg.user { background: var(--subtle); }
+.msg.bot { background: var(--elevated); }
+.shelf { font-size: 0.9rem; }
+.shelf strong { display: block; margin-bottom: 2px; }
+ul { padding-left: 1.15rem; }
+li { margin: 0.35rem 0; }
+.progress { height: 6px; background: var(--subtle); border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+@media (max-width: 720px) {
+  header, main { width: calc(100% - 24px); }
+  .desk { grid-template-columns: 1fr !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div>
+      <p class="muted" style="margin:0 0 4px;font-size:0.85rem">Fieldline</p>
+      <h1 style="font-size:1.6rem;margin:0">Security, explained like a teammate</h1>
+    </div>
+    <p class="muted" id="clock" style="margin:0;font-variant-numeric:tabular-nums;font-size:0.9rem">Hourly cycle</p>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <button class="on" data-tab="brief">Brief</button>
+    <button data-tab="lessons">Lessons</button>
+    <button data-tab="drills">Drills</button>
+    <button data-tab="agents">Agents</button>
+    <button data-tab="evolve">Evolution</button>
+  </nav>
+</header>
+<main id="app" style="padding:20px 0 48px"></main>
+
+<script src="curriculum.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

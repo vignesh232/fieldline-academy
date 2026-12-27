@@ -1,6 +1,8 @@
 # Fieldline Academy
 
-Offline cybersecurity learning academy — single HTML file.
+Offline cybersecurity learning academy — no install, no API keys.
+
+**Repo:** [github.com/vignesh232/fieldline-academy](https://github.com/vignesh232/fieldline-academy)
 
 ## What is this
 
@@ -8,10 +10,19 @@ Twenty lessons from **EDR** to **SOC 2**, written in plain language with Monday 
 
 ## How to use
 
-1. Open `fieldline-academy.html` in any modern browser.
-2. Or use GitHub Pages: enable Pages on this repo (Settings → Pages → Deploy from branch `main`), then visit the site URL.
+1. Open **`index.html`** in any modern browser (or clone the repo and open that file).
+2. **GitHub Pages:** Settings → Pages → Deploy from branch `main` / root. Then visit `https://vignesh232.github.io/fieldline-academy/`.
 
-No install, no backend, no API keys. Progress is stored in the browser (localStorage).
+Progress (opened lessons, drill scores, chats) is stored in the browser (`localStorage`).
+
+### Files
+
+| File | Role |
+|------|------|
+| `index.html` | UI shell |
+| `lessons-a.js` / `lessons-b.js` | 20 lessons + families |
+| `curriculum-rest.js` | Quizzes, agents, mix-ups |
+| `app.js` | Multi-RAG, drills, evolution UI |
 
 ## Topics
 
@@ -28,7 +39,7 @@ EDR · XDR · DLP · Firewall · NGFW · WAF · Honeypot · IDS · IPS · Crypto
 
 ## Honest limits
 
-Agents answer from the curriculum in this file (public frameworks + lessons). They do not call a live model and do not crawl the web or dark web. Hourly evolution reweights teaching from drill misses.
+Agents answer from the curriculum in this repo (public frameworks + lessons). They do not call a live model and do not crawl the web or dark web. Hourly evolution reweights teaching from drill misses.
 
 ## License
 
